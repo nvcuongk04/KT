@@ -1,0 +1,128 @@
+@model List<KT.Models.Product>
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .product-container {
+        background: linear-gradient(270deg, #a2c2e2, #c2e9fb, #a1c4fd, #cfd9df);
+        background-size: 800% 800%;
+        animation: gradientBG 12s ease infinite;
+        border-radius: 15px;
+        padding: 35px;
+        margin-top: 60px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        color: #000;
+    }
+
+   body {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', sans-serif;
+    color: #000;
+}
+
+    h2 {
+        font-weight: 700;
+        color: #002b5c;
+        text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    thead {
+        background-color: #004aad;
+        color: white;
+        text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(odd) {
+        background-color: rgba(230, 242, 255, 0.8);
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.2);
+        transition: 0.4s;
+    }
+
+    th, td {
+        vertical-align: middle;
+        padding: 12px;
+    }
+
+    .btn {
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    .btn-info {
+        background-color: #0dcaf0;
+        border: none;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border: none;
+        color: #000;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-success {
+        background-color: #198754;
+        border: none;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="container product-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 Danh sách sản phẩm</h2>
+        <a class="btn btn-success" href="/Products/Create">➕ Thêm sản phẩm</a>
+    </div>
+
+    <table class="table shadow-sm align-middle">
+        <thead>
+            <tr>
+                <th style="width:20%">Tên sản phẩm</th>
+                <th>Giá (VNĐ)</th>
+                <th>Tồn kho</th>
+                <th style="width:35%">Mô tả</th>
+                <th style="width:180px">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@p.Name</td>
+                    <td class="text-primary fw-bold">@p.Price.ToString("N0")</td>
+                    <td class="text-success fw-semibold">@p.Stock</td>
+                    <td>@p.Description</td>
+                    <td>
+                        <a class="btn btn-info btn-sm me-1" href="/Products/Details/@p.Id">Xem</a>
+                        <a class="btn btn-warning btn-sm me-1" href="/Products/Edit/@p.Id">Sửa</a>
+                        <a class="btn btn-danger btn-sm" href="/Products/Delete/@p.Id">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

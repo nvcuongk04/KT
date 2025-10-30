@@ -1,0 +1,95 @@
+@model KT.Models.Product
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        background-attachment: fixed;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .delete-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 80px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+        color: #dc3545;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    strong {
+        color: #000;
+        font-weight: 700;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 10px 20px;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background-color: #bb2d3b;
+        transform: scale(1.05);
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5c636a;
+        transform: scale(1.05);
+    }
+
+   
+
+    .warning-box {
+        background-color: rgba(255, 243, 205, 0.9);
+        border: 1px solid #ffeeba;
+        color: #856404;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="delete-container">
+    <h2>🗑 Xóa sản phẩm</h2>
+
+    <div class="warning-box">
+        ⚠️ Hành động này không thể hoàn tác!  
+        Bạn có chắc muốn xóa <strong>@Model.Name</strong> không?
+    </div>
+
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <button class="btn btn-danger" type="submit">✅ Xóa ngay</button>
+        <a href="/Products" class="btn btn-secondary">❌ Hủy</a>
+    </form>
+</div>

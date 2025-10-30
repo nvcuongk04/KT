@@ -1,0 +1,67 @@
+@model KT.Models.Product
+
+<style>
+    body {
+        background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        background-attachment: fixed;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .detail-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 70px;
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        color: #004aad;
+        margin-bottom: 30px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    strong {
+        color: #002b5c;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 10px 20px;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5c636a;
+    }
+
+  
+</style>
+
+<div class="detail-container">
+    <h2>📖 Chi tiết sản phẩm</h2>
+
+    <p><strong>Tên sản phẩm:</strong> @Model.Name</p>
+    <p><strong>Giá:</strong> <span class="text-primary fw-bold">@Model.Price.ToString("N0") VNĐ</span></p>
+    <p><strong>Tồn kho:</strong> <span class="text-success fw-semibold">@Model.Stock</span></p>
+    <p><strong>Mô tả:</strong> @Model.Description</p>
+
+    <div class="text-center mt-4">
+        <a class="btn btn-secondary" href="/Products">⬅ Quay lại</a>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+@model KT.Models.Product
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f6d365, #fda085);
+        background-attachment: fixed;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .edit-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 60px;
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .edit-container:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        color: #b3541e;
+        margin-bottom: 30px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #5a3e2b;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #ff7b00;
+        box-shadow: 0 0 6px rgba(255, 123, 0, 0.3);
+    }
+
+    textarea {
+        resize: none;
+        height: 120px;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: 0.3s;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border: none;
+        color: #000;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5c636a;
+    }
+</style>
+
+<div class="edit-container">
+    <h2>✏ Sửa sản phẩm</h2>
+
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label>Tên sản phẩm</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Giá (VNĐ)</label>
+            <input asp-for="Price" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Tồn kho</label>
+            <input asp-for="Stock" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Mô tả</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="/Products" class="btn btn-secondary">⬅ Quay lại</a>
+            <button class="btn btn-warning" type="submit">💾 Cập nhật</button>
+        </div>
+    </form>
+</div>

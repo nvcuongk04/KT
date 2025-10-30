@@ -1,0 +1,121 @@
+@model KT.Models.Product
+
+<style>
+    body {
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        background-attachment: fixed;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 60px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+        transition: all 0.3s ease;
+    }
+
+    .form-container:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        color: #004aad;
+        margin-bottom: 30px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+        font-weight: 600;
+        color: #002b5c;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        padding: 10px 14px;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 6px rgba(13, 110, 253, 0.25);
+    }
+
+    .btn {
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-success {
+        background-color: #198754;
+        border: none;
+    }
+
+    .btn-success:hover {
+        background-color: #157347;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5c636a;
+    }
+
+    textarea {
+        resize: none;
+        height: 120px;
+    }
+
+    .text-danger {
+        font-size: 0.9rem;
+        margin-top: 4px;
+        display: block;
+    }
+</style>
+
+<div class="form-container">
+    <h2>🛒 Thêm sản phẩm mới</h2>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="Name">Tên sản phẩm</label>
+            <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm..." />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="Price">Giá (VNĐ)</label>
+            <input asp-for="Price" class="form-control" placeholder="Nhập giá sản phẩm..." />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="Stock">Tồn kho</label>
+            <input asp-for="Stock" class="form-control" placeholder="Nhập số lượng tồn..." />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="Description">Mô tả</label>
+            <textarea asp-for="Description" class="form-control" placeholder="Nhập mô tả chi tiết sản phẩm..."></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="/Products" class="btn btn-secondary">⬅ Quay lại</a>
+            <button class="btn btn-success" type="submit">💾 Lưu sản phẩm</button>
+        </div>
+    </form>
+</div>
